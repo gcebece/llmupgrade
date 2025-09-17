@@ -43,70 +43,181 @@ st.set_page_config(
 st.markdown("""
 <style>
     /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
     
     /* Global styles */
     .stApp {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
         font-family: 'Inter', sans-serif;
         min-height: 100vh;
+        position: relative;
+    }
+    
+    /* Animated background particles */
+    .stApp::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+        animation: float 20s ease-in-out infinite;
+        pointer-events: none;
+        z-index: -1;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        33% { transform: translateY(-30px) rotate(120deg); }
+        66% { transform: translateY(30px) rotate(240deg); }
     }
     
     /* Hide Streamlit branding */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
+    .stDeployButton {visibility: hidden;}
     
+    /* Main header with enhanced styling */
     .main-header {
-        font-size: 2.8rem;
-        font-weight: 700;
-        color: #000000;
+        font-size: 3.2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
         text-align: center;
-        margin-bottom: 1.5rem;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        text-shadow: 0 4px 8px rgba(0,0,0,0.1);
         letter-spacing: -0.02em;
+        position: relative;
+        animation: glow 3s ease-in-out infinite alternate;
     }
     
+    @keyframes glow {
+        from { filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.3)); }
+        to { filter: drop-shadow(0 0 30px rgba(240, 147, 251, 0.4)); }
+    }
+    
+    .main-header::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #f093fb);
+        border-radius: 2px;
+        animation: pulse 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+        50% { opacity: 1; transform: translateX(-50%) scaleX(1.2); }
+    }
+    
+    /* Enhanced chat container */
     .chat-container {
-        max-width: 1000px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 2rem;
-        background: rgba(255, 255, 255, 0.98);
-        border-radius: 24px;
-        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-        backdrop-filter: blur(20px);
+        padding: 2.5rem;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 32px;
+        box-shadow: 
+            0 32px 64px rgba(0,0,0,0.12),
+            0 0 0 1px rgba(255,255,255,0.05),
+            inset 0 1px 0 rgba(255,255,255,0.1);
+        backdrop-filter: blur(40px);
         border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
     }
     
-    /* Sidebar improvements */
+    .chat-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.5), transparent);
+    }
+    
+    /* Enhanced sidebar */
     .css-1d391kg {
-        background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
-        border-radius: 0 20px 20px 0;
+        background: linear-gradient(180deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        border-radius: 0 32px 32px 0;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.1);
     }
     
     .css-1d391kg .css-1v0mbdj {
         background: transparent;
     }
     
-    /* Metric cards */
+    /* Enhanced metric cards */
     .metric-card {
         background: linear-gradient(135deg, #f8f9ff 0%, #e8f0ff 100%);
-        border-radius: 16px;
-        padding: 1.5rem;
-        margin: 1rem 0;
+        border-radius: 20px;
+        padding: 2rem;
+        margin: 1.5rem 0;
         border: 1px solid rgba(102, 126, 234, 0.1);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        box-shadow: 
+            0 8px 32px rgba(102, 126, 234, 0.1),
+            0 1px 0 rgba(255, 255, 255, 0.5);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
     }
     
-    /* Status indicators */
+    .metric-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #f093fb);
+    }
+    
+    .metric-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 
+            0 16px 48px rgba(102, 126, 234, 0.15),
+            0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Enhanced status indicators */
     .api-status {
-        padding: 1.2rem;
-        border-radius: 16px;
-        margin: 1rem 0;
+        padding: 1.5rem 2rem;
+        border-radius: 20px;
+        margin: 1.5rem 0;
         font-weight: 600;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
         text-align: center;
-        font-size: 0.95rem;
+        font-size: 1rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .api-status::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+    }
+    
+    .api-status:hover::before {
+        left: 100%;
     }
     
     .api-status.success {
@@ -127,111 +238,260 @@ st.markdown("""
         border: none;
     }
     
-    /* Button styling */
+    /* Enhanced button styling */
     .stButton > button {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
         border: none;
-        border-radius: 16px;
-        padding: 0.8rem 2rem;
+        border-radius: 20px;
+        padding: 1rem 2.5rem;
         font-weight: 600;
-        transition: all 0.3s ease;
-        box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
-        font-size: 0.95rem;
+        font-size: 1rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 
+            0 8px 32px rgba(102, 126, 234, 0.3),
+            0 1px 0 rgba(255, 255, 255, 0.1) inset;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stButton > button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
     }
     
     .stButton > button:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        transform: translateY(-2px);
+        box-shadow: 
+            0 12px 40px rgba(102, 126, 234, 0.4),
+            0 1px 0 rgba(255, 255, 255, 0.1) inset;
     }
     
-    /* File uploader styling */
+    .stButton > button:hover::before {
+        left: 100%;
+    }
+    
+    .stButton > button:active {
+        transform: translateY(0px);
+    }
+    
+    /* Enhanced file uploader */
     .stFileUploader > div {
-        border-radius: 16px;
+        border-radius: 20px;
         border: 2px dashed #667eea;
         background: rgba(102, 126, 234, 0.03);
         transition: all 0.3s ease;
+        padding: 2rem;
+        position: relative;
     }
     
     .stFileUploader > div:hover {
         background: rgba(102, 126, 234, 0.08);
         border-color: #5a6fd8;
+        transform: scale(1.02);
     }
     
-    /* Chat input styling */
+    /* Enhanced chat input */
     .stChatInput > div > div > div > div {
-        border-radius: 28px;
-        border: 2px solid #e0e0e0;
-        background: white;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        border-radius: 32px;
+        border: 2px solid rgba(102, 126, 234, 0.2);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 
+            0 8px 32px rgba(0,0,0,0.08),
+            0 1px 0 rgba(255, 255, 255, 0.5) inset;
         transition: all 0.3s ease;
+        backdrop-filter: blur(20px);
     }
     
     .stChatInput > div > div > div > div:focus-within {
         border-color: #667eea;
-        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        box-shadow: 
+            0 0 0 4px rgba(102, 126, 234, 0.1),
+            0 8px 32px rgba(102, 126, 234, 0.2),
+            0 1px 0 rgba(255, 255, 255, 0.5) inset;
+        transform: translateY(-2px);
     }
     
-    /* Welcome message styling */
+    /* Enhanced welcome card */
     .welcome-card {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
         color: white;
-        padding: 2.5rem;
-        border-radius: 24px;
+        padding: 3rem;
+        border-radius: 32px;
         text-align: center;
         margin: 2rem 0;
-        box-shadow: 0 15px 35px rgba(240, 147, 251, 0.3);
+        box-shadow: 
+            0 20px 60px rgba(102, 126, 234, 0.3),
+            0 1px 0 rgba(255, 255, 255, 0.1) inset;
         border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+        animation: welcomeFloat 6s ease-in-out infinite;
+    }
+    
+    @keyframes welcomeFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .welcome-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+        animation: shine 3s linear infinite;
+    }
+    
+    @keyframes shine {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
     }
     
     .welcome-card h3 {
-        font-size: 1.8rem;
-        margin-bottom: 1rem;
-        font-weight: 600;
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
     }
     
     .welcome-card p {
-        font-size: 1.1rem;
-        line-height: 1.6;
-        margin-bottom: 0.8rem;
+        font-size: 1.2rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
         opacity: 0.95;
+        position: relative;
+        z-index: 1;
     }
     
-    /* Tab styling */
+    /* Enhanced tab styling */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 8px;
+        border-radius: 20px;
+        backdrop-filter: blur(20px);
     }
     
     .stTabs [data-baseweb="tab"] {
-        height: 50px;
-        padding-left: 20px;
-        padding-right: 20px;
-        background: rgba(255, 255, 255, 0.1);
+        height: 56px;
+        padding: 0 24px;
+        background: transparent;
         border-radius: 16px;
-        color: white;
+        color: rgba(255, 255, 255, 0.7);
         font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    
+    .stTabs [data-baseweb="tab"]:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.9);
     }
     
     .stTabs [aria-selected="true"] {
         background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+    
+    /* Enhanced metrics */
+    .stMetric {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1.5rem;
+        border-radius: 16px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .stMetric:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    
+    /* Enhanced radio buttons */
+    .stRadio > div {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1rem;
+        border-radius: 16px;
+        backdrop-filter: blur(20px);
+    }
+    
+    /* Enhanced selectbox */
+    .stSelectbox > div > div {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        border: 2px solid rgba(102, 126, 234, 0.2);
+        backdrop-filter: blur(20px);
+    }
+    
+    /* Loading spinner enhancement */
+    .stSpinner > div {
+        border-color: #667eea transparent #f093fb transparent;
+        border-width: 4px;
+        animation: spin 1s linear infinite, colorShift 3s ease-in-out infinite;
+    }
+    
+    @keyframes colorShift {
+        0%, 100% { filter: hue-rotate(0deg); }
+        50% { filter: hue-rotate(180deg); }
     }
     
     /* Responsive design */
     @media (max-width: 768px) {
         .chat-container {
-            padding: 1.5rem;
+            padding: 2rem;
             margin: 1rem;
-            border-radius: 20px;
+            border-radius: 24px;
         }
         
         .main-header {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
         }
         
         .welcome-card {
-            padding: 2rem;
+            padding: 2.5rem;
             margin: 1.5rem 0;
         }
+        
+        .welcome-card h3 {
+            font-size: 1.8rem;
+        }
+        
+        .welcome-card p {
+            font-size: 1.1rem;
+        }
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #667eea, #f093fb);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #5a6fd8, #e084e8);
     }
 </style>
 """, unsafe_allow_html=True)
@@ -340,73 +600,149 @@ def get_openrouter_response(prompt, image, api_key, model, temperature, max_toke
         raise Exception(f"API Error {response.status_code}: {error_detail}")
 
 def display_chat_message(role, content, image=None):
-    """Display a chat message with enhanced styling."""
+    """Display a chat message with enhanced styling and animations."""
     try:
         if role == "user":
-            avatar = "👤"
+            avatar = "👨‍🎓"
             gradient = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
             avatar_gradient = "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)"
-            alignment = "margin-left: auto; border-bottom-right-radius: 8px;"
+            alignment = "margin-left: auto;"
             message_width = "85%"
+            border_radius = "24px 24px 8px 24px"
+            animation_delay = "0.1s"
         else:
             avatar = "🤖"
             gradient = "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
             avatar_gradient = "linear-gradient(135deg, #fa709a 0%, #fee140 100%)"
-            alignment = "margin-right: auto; border-bottom-left-radius: 8px;"
+            alignment = "margin-right: auto;"
             message_width = "90%"
+            border_radius = "24px 24px 24px 8px"
+            animation_delay = "0.2s"
         
         with st.container():
-            col1, col2 = st.columns([0.1, 0.9])
-            
-            with col1:
-                st.markdown(f"""
+            # Create message container with animation
+            st.markdown(f"""
+            <div style="
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+                margin: 1.5rem 0;
+                animation: slideIn 0.5s ease-out {animation_delay} both;
+                opacity: 0;
+            ">
+                <!-- Avatar -->
                 <div style="
-                    width: 45px; 
-                    height: 45px; 
+                    width: 52px; 
+                    height: 52px; 
                     border-radius: 50%; 
                     background: {avatar_gradient}; 
                     color: white; 
                     display: flex; 
                     align-items: center; 
                     justify-content: center; 
-                    font-size: 1.3rem;
-                    margin: 0 auto;
-                    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-                    border: 2px solid rgba(255,255,255,0.3);
+                    font-size: 1.4rem;
+                    box-shadow: 
+                        0 8px 32px rgba(0,0,0,0.15),
+                        0 0 0 3px rgba(255,255,255,0.2);
+                    transition: all 0.3s ease;
+                    animation: avatarPulse 2s ease-in-out infinite;
+                    flex-shrink: 0;
                 ">
                     {avatar}
                 </div>
-                """, unsafe_allow_html=True)
-            
-            with col2:
-                if image and role == "user":
-                    try:
-                        st.image(image, caption="📷 Uploaded Image", width=280, use_container_width=False)
-                    except Exception as e:
-                        st.error(f"Error displaying image: {str(e)}")
                 
-                # Escape HTML in content to prevent XSS
-                import html
-                safe_content = html.escape(str(content))
-                
-                st.markdown(f"""
+                <!-- Message Content -->
                 <div style="
                     background: {gradient}; 
                     color: white;
-                    padding: 1.2rem 1.5rem; 
-                    border-radius: 20px; 
-                    margin: 0.5rem 0;
+                    padding: 1.5rem 2rem; 
+                    border-radius: {border_radius}; 
                     {alignment}
                     max-width: {message_width};
-                    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
-                    transition: transform 0.2s ease, box-shadow 0.2s ease;
-                    line-height: 1.6;
-                    font-size: 0.95rem;
+                    box-shadow: 
+                        0 8px 32px rgba(0,0,0,0.15),
+                        0 1px 0 rgba(255,255,255,0.1) inset;
+                    transition: all 0.3s ease;
+                    line-height: 1.7;
+                    font-size: 1rem;
                     border: 1px solid rgba(255,255,255,0.1);
+                    position: relative;
+                    overflow: hidden;
                 ">
-                    {safe_content}
+                    <!-- Shine effect -->
+                    <div style="
+                        position: absolute;
+                        top: 0;
+                        left: -100%;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+                        animation: messageShine 3s ease-in-out infinite;
+                    "></div>
+                    
+                    <!-- Content -->
+                    <div style="position: relative; z-index: 1;">
+                        {html.escape(str(content))}
+                    </div>
                 </div>
-                """, unsafe_allow_html=True)
+            </div>
+            
+            <style>
+                @keyframes slideIn {{
+                    from {{
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }}
+                    to {{
+                        opacity: 1;
+                        transform: translateY(0);
+                    }}
+                }}
+                
+                @keyframes avatarPulse {{
+                    0%, 100% {{ 
+                        transform: scale(1);
+                        box-shadow: 0 8px 32px rgba(0,0,0,0.15), 0 0 0 3px rgba(255,255,255,0.2);
+                    }}
+                    50% {{ 
+                        transform: scale(1.05);
+                        box-shadow: 0 12px 40px rgba(0,0,0,0.2), 0 0 0 4px rgba(255,255,255,0.3);
+                    }}
+                }}
+                
+                @keyframes messageShine {{
+                    0% {{ left: -100%; }}
+                    50% {{ left: 100%; }}
+                    100% {{ left: 100%; }}
+                }}
+            </style>
+            """, unsafe_allow_html=True)
+            
+            # Display image if present
+            if image and role == "user":
+                try:
+                    st.markdown("""
+                    <div style="
+                        margin: 1rem 0 1rem 68px;
+                        padding: 1rem;
+                        background: rgba(255, 255, 255, 0.1);
+                        border-radius: 16px;
+                        backdrop-filter: blur(20px);
+                        border: 1px solid rgba(255, 255, 255, 0.2);
+                    ">
+                    """, unsafe_allow_html=True)
+                    
+                    st.image(
+                        image, 
+                        caption="📷 Uploaded Student Work", 
+                        width=320, 
+                        use_container_width=False
+                    )
+                    
+                    st.markdown("</div>", unsafe_allow_html=True)
+                    
+                except Exception as e:
+                    st.error(f"Error displaying image: {str(e)}")
                 
     except Exception as e:
         st.error(f"Error displaying message: {str(e)}")
@@ -461,18 +797,73 @@ def chat_interface():
     TEMPERATURE = 0.7
     MAX_TOKENS = 1500
     
-    # Welcome message if no messages yet
+    # Enhanced welcome message if no messages yet
     if not st.session_state.messages:
         st.markdown("""
         <div class="welcome-card">
-            <h3>🎓 Welcome to the Unified Assessment System!</h3>
-            <p>I'm your intelligent assistant for comprehensive student assessment analysis.</p>
-            <p>I can analyze student work, extract learning concepts, identify knowledge gaps, and provide detailed educational insights.</p>
-            <p><strong>Try asking:</strong></p>
-            <p>• "Analyze this student's problem-solving approach"</p>
-            <p>• "What concepts does this student need help with?"</p>
-            <p>• "Evaluate the depth of understanding in this response"</p>
+            <div style="font-size: 3rem; margin-bottom: 1rem; animation: bounce 2s ease-in-out infinite;">🎓</div>
+            <h3>Welcome to the Unified Assessment System!</h3>
+            <p>I'm your intelligent AI assistant for comprehensive student assessment analysis.</p>
+            <p>✨ I can analyze student work, extract learning concepts, identify knowledge gaps, and provide detailed educational insights.</p>
+            
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1.5rem;
+                border-radius: 16px;
+                margin: 1.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <p style="font-weight: 600; margin-bottom: 1rem;">🚀 Try asking:</p>
+                <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                    <p>💡 "Analyze this student's problem-solving approach"</p>
+                    <p>🎯 "What concepts does this student need help with?"</p>
+                    <p>📊 "Evaluate the depth of understanding in this response"</p>
+                    <p>🖼️ "Analyze this handwritten math solution" (with image)</p>
+                </div>
+            </div>
+            
+            <div style="
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: 2rem;
+                flex-wrap: wrap;
+            ">
+                <div style="
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 0.8rem 1.5rem;
+                    border-radius: 20px;
+                    font-size: 0.9rem;
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                ">📝 Text Analysis</div>
+                <div style="
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 0.8rem 1.5rem;
+                    border-radius: 20px;
+                    font-size: 0.9rem;
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                ">🖼️ Image Analysis</div>
+                <div style="
+                    background: rgba(255, 255, 255, 0.1);
+                    padding: 0.8rem 1.5rem;
+                    border-radius: 20px;
+                    font-size: 0.9rem;
+                    backdrop-filter: blur(20px);
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                ">🧠 Concept Extraction</div>
+            </div>
         </div>
+        
+        <style>
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-10px); }
+                60% { transform: translateY(-5px); }
+            }
+        </style>
         """, unsafe_allow_html=True)
     
     # Display chat messages
@@ -844,15 +1235,103 @@ def display_qmatrix_dashboard(results):
 def main():
     """Main application."""
     
-    # Header
-    st.markdown('<h1 class="main-header">🎓 Unified Student Assessment System</h1>', unsafe_allow_html=True)
-    st.markdown("**AI-Powered Chat Interface + Comprehensive LLM-NCDM Assessment Analytics**")
+    # Enhanced header with animations
+    st.markdown("""
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h1 class="main-header">🎓 Unified Student Assessment System</h1>
+        <div style="
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            margin-top: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        ">
+            AI-Powered Chat Interface + Comprehensive LLM-NCDM Assessment Analytics
+        </div>
+        <div style="
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.7s both;
+        ">
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                font-size: 0.9rem;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s ease;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 32px rgba(0,0,0,0.2)'"
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                🤖 AI-Powered
+            </div>
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                font-size: 0.9rem;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s ease;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 32px rgba(0,0,0,0.2)'"
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                📊 Analytics
+            </div>
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 0.5rem 1rem;
+                border-radius: 20px;
+                font-size: 0.9rem;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s ease;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 32px rgba(0,0,0,0.2)'"
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                🎯 Real-time
+            </div>
+        </div>
+    </div>
     
-    # Enhanced sidebar
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    # Enhanced sidebar with better styling
     with st.sidebar:
-        st.markdown("### 🎯 System Modes")
+        # Sidebar header
+        st.markdown("""
+        <div style="
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-bottom: 1rem;
+        ">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎓</div>
+            <h2 style="
+                color: white;
+                font-size: 1.3rem;
+                font-weight: 600;
+                margin: 0;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            ">Assessment Hub</h2>
+        </div>
+        """, unsafe_allow_html=True)
         
-        # Mode selector
+        # Mode selector with enhanced styling
+        st.markdown("### 🎯 System Modes")
         mode = st.radio(
             "Select Mode",
             ["💬 Interactive Chat", "📊 Analytics Dashboard"],
@@ -861,27 +1340,56 @@ def main():
         
         st.markdown("---")
         
-        # Session info
+        # Session info with enhanced metrics
         st.markdown("### 📊 Session Info")
         
-        if "messages" in st.session_state:
-            st.metric("Chat Messages", len(st.session_state.messages))
+        col1, col2 = st.columns(2)
+        with col1:
+            if "messages" in st.session_state:
+                st.metric(
+                    label="Messages",
+                    value=len(st.session_state.messages),
+                    delta=f"+{len([m for m in st.session_state.messages if m['role'] == 'user'])}" if st.session_state.messages else None
+                )
         
-        # Pipeline status
+        with col2:
+            # Calculate session time (mock for now)
+            st.metric(
+                label="Session",
+                value="Active",
+                delta="Online"
+            )
+        
+        # Enhanced pipeline status
         if PIPELINE_AVAILABLE:
-            st.markdown('<div class="api-status success">✅ Full System Ready</div>', unsafe_allow_html=True)
+            st.markdown("""
+            <div class="api-status success">
+                <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">✅</div>
+                <div style="font-weight: 700;">Full System Ready</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Chat + Analytics Available</div>
+            </div>
+            """, unsafe_allow_html=True)
         else:
-            st.markdown('<div class="api-status warning">⚠️ Chat Mode Only</div>', unsafe_allow_html=True)
+            st.markdown("""
+            <div class="api-status warning">
+                <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">⚠️</div>
+                <div style="font-weight: 700;">Chat Mode Only</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Install Ollama for full features</div>
+            </div>
+            """, unsafe_allow_html=True)
         
         st.markdown("---")
         
-        # Action buttons
+        # Enhanced action buttons
+        st.markdown("### ⚡ Quick Actions")
+        
         col1, col2 = st.columns(2)
         
         with col1:
-            if st.button("🗑️ Clear Chat", help="Clear chat history"):
+            if st.button("🗑️ Clear", help="Clear chat history", use_container_width=True):
                 if "messages" in st.session_state:
                     st.session_state.messages = []
+                    st.success("Chat cleared!")
                     st.rerun()
         
         with col2:
@@ -891,7 +1399,8 @@ def main():
                 for msg in st.session_state.messages:
                     serializable_msg = {
                         "role": msg["role"],
-                        "content": msg["content"]
+                        "content": msg["content"],
+                        "timestamp": datetime.now().isoformat()
                     }
                     if "image" in msg and msg["image"] is not None:
                         serializable_msg["has_image"] = True
@@ -899,9 +1408,12 @@ def main():
                     serializable_messages.append(serializable_msg)
                 
                 chat_data = {
+                    "session_id": f"session_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
                     "timestamp": datetime.now().isoformat(),
                     "messages": serializable_messages,
-                    "system": "Unified Student Assessment System"
+                    "system": "Unified Student Assessment System",
+                    "mode": mode,
+                    "total_messages": len(serializable_messages)
                 }
                 
                 st.download_button(
@@ -909,25 +1421,105 @@ def main():
                     data=json.dumps(chat_data, indent=2),
                     file_name=f"assessment_chat_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json",
                     mime="application/json",
-                    help="Download chat history"
+                    help="Download chat history",
+                    use_container_width=True
                 )
         
-        # Quick tips
+        # Enhanced system features
         st.markdown("---")
         st.markdown("### 💡 System Features")
-        st.markdown("""
-        **Chat Mode:**
-        - AI-powered assessment analysis
-        - Image analysis of student work
-        - Concept extraction and evaluation
-        - Personalized recommendations
         
-        **Analytics Mode:**
-        - Comprehensive assessment pipeline
-        - Student mastery modeling
-        - Concept difficulty analysis
-        - Q-matrix visualization
-        """)
+        # Feature cards
+        if mode == "💬 Interactive Chat":
+            st.markdown("""
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">🤖 AI Analysis</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Real-time assessment and feedback</div>
+            </div>
+            
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">🖼️ Image Analysis</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Upload and analyze student work</div>
+            </div>
+            
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">🧠 Concept Extraction</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Identify learning concepts automatically</div>
+            </div>
+            """, unsafe_allow_html=True)
+        else:
+            st.markdown("""
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">📊 Comprehensive Pipeline</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Full LLM-NCDM assessment</div>
+            </div>
+            
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">📈 Student Modeling</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Advanced mastery analysis</div>
+            </div>
+            
+            <div style="
+                background: rgba(255, 255, 255, 0.1);
+                padding: 1rem;
+                border-radius: 12px;
+                margin: 0.5rem 0;
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            ">
+                <div style="font-weight: 600; margin-bottom: 0.5rem;">🎯 Interactive Viz</div>
+                <div style="font-size: 0.85rem; opacity: 0.9;">Charts, heatmaps, and insights</div>
+            </div>
+            """, unsafe_allow_html=True)
+        
+        # Footer
+        st.markdown("---")
+        st.markdown("""
+        <div style="
+            text-align: center;
+            padding: 1rem 0;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        ">
+            <div>🎓 Unified Assessment System</div>
+            <div style="margin-top: 0.5rem;">Powered by AI & Educational Analytics</div>
+        </div>
+        """, unsafe_allow_html=True)
     
     # Main content area
     if mode == "💬 Interactive Chat":
@@ -935,15 +1527,120 @@ def main():
     else:
         analytics_dashboard()
     
-    # Footer
+    # Enhanced footer
     st.markdown("---")
     st.markdown("""
-    <div style="text-align: center; color: rgba(255, 255, 255, 0.9); font-size: 0.9rem; 
-                margin-top: 2rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.1); 
-                border-radius: 20px; backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2);">
-        <p>🎓 Unified Student Assessment System</p>
-        <p>Combining AI Chat Interface with Comprehensive Educational Analytics</p>
+    <div style="
+        text-align: center; 
+        color: rgba(255, 255, 255, 0.9); 
+        margin-top: 3rem; 
+        padding: 2rem; 
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%); 
+        border-radius: 24px; 
+        backdrop-filter: blur(20px); 
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        overflow: hidden;
+    ">
+        <!-- Background decoration -->
+        <div style="
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        "></div>
+        
+        <!-- Content -->
+        <div style="position: relative; z-index: 1;">
+            <div style="font-size: 2rem; margin-bottom: 1rem; animation: pulse 2s ease-in-out infinite;">🎓</div>
+            <h3 style="
+                font-size: 1.4rem; 
+                font-weight: 600; 
+                margin-bottom: 0.5rem;
+                background: linear-gradient(135deg, #667eea, #f093fb);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            ">Unified Student Assessment System</h3>
+            <p style="font-size: 1rem; opacity: 0.8; margin-bottom: 1.5rem;">
+                Combining AI Chat Interface with Comprehensive Educational Analytics
+            </p>
+            
+            <div style="
+                display: flex;
+                justify-content: center;
+                gap: 2rem;
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+            ">
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.9rem;
+                    opacity: 0.7;
+                ">
+                    <span>🤖</span>
+                    <span>AI-Powered</span>
+                </div>
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.9rem;
+                    opacity: 0.7;
+                ">
+                    <span>📊</span>
+                    <span>Data-Driven</span>
+                </div>
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.9rem;
+                    opacity: 0.7;
+                ">
+                    <span>🎯</span>
+                    <span>Educational Focus</span>
+                </div>
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.9rem;
+                    opacity: 0.7;
+                ">
+                    <span>🚀</span>
+                    <span>Real-time Analysis</span>
+                </div>
+            </div>
+            
+            <div style="
+                margin-top: 1.5rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 0.8rem;
+                opacity: 0.6;
+            ">
+                Made with ❤️ for educators, students, and researchers worldwide
+            </div>
+        </div>
     </div>
+    
+    <style>
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+    </style>
     """, unsafe_allow_html=True)
 
 if __name__ == "__main__":
